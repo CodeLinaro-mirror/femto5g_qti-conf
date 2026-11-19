@@ -7,8 +7,13 @@ from operator import itemgetter
 # Layers to be excluded
 ignoreList = [  "meta-selftest", "meta-skeleton", \
                 "meta-poky", "meta-yocto", "meta-yocto-bsp", \
+                "meta-qti-matter", "meta-qti-robos", "meta-qti-robos-addon", "meta-qti-robos-addon-internal", \
+                "meta-qti-robos-addon-prop", "meta-qti-robos-internal", "meta-qti-robos-prop", \
+                "meta-qti-touch", "meta-qti-voiceai", "meta-ros", \
+                "meta-qti-qcawifi", "meta-qti-qcawifi-prop", \
+                "meta-qti-location", "meta-qti-location-internal", "meta-qti-location-prop", \
              ]
-# Sub-layer info
+# Sub-layer iinfo
 QtiBspSubLayers = [ "meta-qti-customizations" ]
 OeSubLayers     = [ "meta-networking", "meta-python", "meta-oe", \
                     "meta-filesystems", "meta-multimedia" , \
