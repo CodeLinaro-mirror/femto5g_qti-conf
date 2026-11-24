@@ -1180,18 +1180,6 @@ function build-quin-gvm-monaco-dpk-sdk-image() {
 
 # quin-gvm-gen4-5 commands
 function build-quin-gvm-gen4-5-image() {
-  KERNEL_VARIANT="debug_defconfig"
-  KERNEL_BUILDCMD="./build_with_bazel.py -t autogvm debug-defconfig"
-  echo "building kernel"
-  cd ${WS}/kernel/kernel-6.*/kernel_platform
-  $KERNEL_BUILDCMD
-  find bazel-cache -type d -exec chmod 0755 {} +
-  if [ ! -f out/msm-kernel-autogvm-$KERNEL_VARIANT/dist/Image ]; then
-      echo "Kernel compilation failed !!"
-      exit 1
-  fi
-  cd ${WS}/poky/build
-
   echo "==== Function: $FUNCNAME (${FUNCNAME[@]})"
   unset_bb_env
   init-configure-files quin-gvm-gen4-5 debug
@@ -1205,25 +1193,9 @@ function build-quin-gvm-gen4-5-image() {
   echo "==== Error run 'cdbitbake machine-image'. (${FUNCNAME[@]})"
   return 1
   fi
-
-  cd ${WS}/kernel/kernel-6.*/kernel_platform
-  rm -rf bazel-cache
-  cd ${WS}/poky/build
 }
 
 function build-quin-gvm-gen4-5-perf-image() {
-  KERNEL_VARIANT="defconfig"
-  KERNEL_BUILDCMD="./build_with_bazel.py -t autogvm defconfig"
-  echo "building kernel"
-  cd ${WS}/kernel/kernel-6.*/kernel_platform
-  $KERNEL_BUILDCMD
-  find bazel-cache -type d -exec chmod 0755 {} +
-  if [ ! -f out/msm-kernel-autogvm-$KERNEL_VARIANT/dist/Image ]; then
-      echo "Kernel compilation failed !!"
-      exit 1
-  fi
-  cd ${WS}/poky/build
-
   echo "==== Function: $FUNCNAME (${FUNCNAME[@]})"
   unset_bb_env
   init-configure-files quin-gvm-gen4-5 perf
@@ -1232,10 +1204,6 @@ function build-quin-gvm-gen4-5-perf-image() {
   echo "==== Error run 'cdbitbake machine-image'. (${FUNCNAME[@]})"
   return 1
   fi
-
-  cd ${WS}/kernel/kernel-6.*/kernel_platform
-  rm -rf bazel-cache
-  cd ${WS}/poky/build
 }
 
 build-all-quin-gvm-gen4-5-image() {
@@ -1281,9 +1249,6 @@ function build-quin-gvm-gen4-5-sdk-image() {
     echo "==== Error run 'cdbitbake machine-image -c populate_sdk'. (${FUNCNAME[@]})"
     return 1
     fi
-    cd ${WS}/kernel/kernel-6.*/kernel_platform
-    rm -rf bazel-cache
-    cd ${WS}/poky/build
 }
 
 # gvm-gen4-5 commands
