@@ -88,7 +88,7 @@ BBMASK += ".*/meta-qti-bsp/recipes-kernel/linux-msm/linux-msm-headers_5\.10\.bb$
 # meta-qti-data / meta-qti-arpal
 BBMASK += ".*/meta-qti-data/recipes/data-devicetree/data-devicetree\.bb$"
 BBMASK += ".*/meta-qti-data/recipes/datarmnet/datarmnet\.bb$"
-BBMASK += ".*/meta-qti-data/recipes/qps615/qps615_1\.0\.bb$"
+#BBMASK += ".*/meta-qti-data/recipes/qps615/qps615_1\.0\.bb$"
 BBMASK += ".*/meta-qti-data/recipes/webserver/webserver_git\.bb$"
 BBMASK += ".*/meta-qti-arpal/recipes/mcs/mcs_git\.bb$"
 
@@ -147,7 +147,8 @@ BBMASK += ".*/meta-qti-aosphal-adaptation/(?!recipes/camera-metadata/camera-meta
 BBMASK += ".*/meta-qti-arpal/.*\.bb(append)?$"
 BBMASK += ".*/meta-qti-audio/.*\.bb(append)?$"
 BBMASK += ".*/meta-qti-camera/(?!recipes/camera_dlkm_kernel/cameradlkm_git\.bb$|recipes/packagegroups/packagegroup-qti-camera-kernel\.bb$).*\.bb(append)?$"
-BBMASK += ".*/meta-qti-data/.*\.bb(append)?$"
+#BBMASK += ".*/meta-qti-data/.*\.bb(append)?$"
+BBMASK += ".*/meta-qti-data/(?!recipes/qps615/qps615_1\.0\.bb$).*\.bb(append)?$"
 
 # DISPLAY STACK UNMASKED in big block too — re-enabled for Kalama display build.
 # BBMASK += ".*/meta-qti-display/.*\.bb(append)?$"
@@ -279,3 +280,7 @@ BBMASK += ".*/gstreamer1.0-plugins-qti-oss-heifmux.bb"
 BBMASK += ".*/meta-qti-qmmf/recipes/pulseaudio/.*\.bb$"
 BBMASK += ".*/meta-iot-audio/recipes/audio-utils/audio-memlogger_git\.bb$"
 #BBMASK += ".*/meta-qti-bt/recipes/bt_dlkm_kernel/bt-dlkm-kernel_git\.bb$"
+
+IMAGE_INSTALL:append:pn-qti-robotics-image:kalama = " qps615 qps615-firmware"
+PACKAGE_INSTALL:append:pn-qti-ramdisk-image:kalama = " qps615-firmware"
+PACKAGE_INSTALL:append:pn-qti-vendor-ramdisk-image:kalama = " qps615-firmware"
